@@ -1,18 +1,21 @@
 import type { ArtModel } from "../Models/ArtModel";
 import { useState } from "react";
+import type { MovieModel } from "../Models/MovieModel";
+import type { AlbumModel } from "../Models/AlbumModel";
+import type { BookModel } from "../Models/BookModel";
 interface SectionModel
 {
   /**Tytuł sekcji */
   title:string;
   /**Zawartość danej sekcji pochodna ArtModel */
-  contents:ArtModel[];
-  /** funkcja odpowiedzialna za obsługę danych typu danej pochodnej ArtModel */
-  display_element:any;
+  contents:ArtModel[] | MovieModel[] | AlbumModel[] | BookModel[];
+  /** Komponent odpowiedzialna za obsługę danych typu pochodnego od ArtModel */
+  display_element: any;
 }
 
 export function Section({title,contents,display_element}:SectionModel)
 {
-    let [search_phrase,setSearchPhrase]=useState("");
+    const [search_phrase,setSearchPhrase]=useState("");
     function handleOnChange(event: React.ChangeEvent<HTMLInputElement>)
     {
       console.log(event.target.value);
@@ -24,7 +27,7 @@ export function Section({title,contents,display_element}:SectionModel)
     }
     const [isOpen,setIsOpen]=useState(true);
     /** zawartość contents przefiltrowana przez search_phrase */ 
-    let filtered =contents.filter((element)=>element.name.includes(search_phrase)|| search_phrase=="")
+    const filtered =contents.filter((element)=>element.name.toLocaleLowerCase().includes(search_phrase.toLocaleLowerCase())|| search_phrase=="")
     return(<div>
           <h2   onClick={openClose}>{title}{(search_phrase!="") ? (<>-filtr </>):(<></>)}{search_phrase} {(isOpen) ? (<>⏷</>):(<>⏵</>)}</h2><input onChange={handleOnChange} type="text" className="form-control" placeholder="wyszukaj"/>
           <hr />

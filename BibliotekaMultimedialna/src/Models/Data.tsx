@@ -12,20 +12,20 @@ import matematyka from "../assets/matematyka.webp"
 import man_bites_dog from "../assets/MBD.jpeg"
 import transistor from "../assets/transistor.jpg"
 import malo_miasteczkowy from "../assets/małomiasteczkowy.jpeg"
-export var movies:MovieModel[]=
+export const movies:MovieModel[]=
 [
   {image:harry, name:"Harry Potter i Komnata Tajemnic", year:2002, rating:5},
   {image:twoje_imie, name:"Twoje imię", year:2017,rating:8.8},
   {image:backrooms, name:"Backrooms. Bez wyjścia", year:2026,rating:10}
 ]
-export var books:BookModel[]=
+export const books:BookModel[]=
 [
   
     {image:tadeusz, name:"Pan Tadeusz, czyli ostatni zajazd na litwie", year:1834, number_of_pages:212},
     {image:y1984, name:"Rok 1984", year:1949, number_of_pages:350},
     {image:matematyka, name:"Matematyka olimpijska 1:Algebra i Teoria liczb", number_of_pages:464, year:2018}
 ]
-export var albums:AlbumModel[]=
+export const albums:AlbumModel[]=
 [
   {image:malo_miasteczkowy, name:"Małomiasteczkowy", author:"Dawid Podsiadło", genre:"pop", year:2018, songs:
     [{ name: "Cantate Tutti", duration: "3:08" },
