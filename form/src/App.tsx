@@ -31,13 +31,18 @@ function CharacterForm({setFinalFormState}:any)
   function validate(rules:any)
   {
         let errors: Partial<Record<keyof FormData,string>>={};
+        validation_table.forEach(validation => {
+          if(validation.function(FormData[validation.name]))
+          {
+            errors[validation.name]
+          }
+        });
   }
   function onSubmit(e:SyntheticEvent)
   {
-    e.preventDefault()
-    validate(1)
-    if(errors.keys.length)
-    {}
+    e.preventDefault();
+    validate(1);
+    setFinalFormState(FormData);
   }
 
   return (
@@ -64,12 +69,18 @@ function CharacterForm({setFinalFormState}:any)
   )
 }
 
+function CharacterCard()
+{
+  return (<></>)
+}
+
 function App() {
   const [FormData,setFormData]=useState<Partial<FormData>>({});
 
   return (
    <>
    <CharacterForm />
+   <CharacterCard />
    </>
   )
 }
