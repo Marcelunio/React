@@ -36,10 +36,9 @@ interface guestProps
 interface formProps
 {
   setGuests:any,
-
 }
 
-function Form()
+function Form({setGuests}:formProps)
 {
   const [formdata,setFormData]=useState({
     name:"",
@@ -51,7 +50,7 @@ function Form()
 
   function HandleFormChange(event:SyntheticEvent)
   {
-        const {name,value}=event.target as HTMLInputElement;
+    const {name,value}=event.target as HTMLInputElement;
     setFormData((prev)=>{return {...prev,[name]: value}})
   }
 
@@ -96,7 +95,7 @@ function Form()
               type="text"
               className="form-control is-invalid"
               placeholder="Jan Kowalski"
-              name="name"
+              name="phone"
               value={formdata.phone}
               onChange={(e)=>{HandleFormChange(e)}}
               
@@ -105,11 +104,11 @@ function Form()
               Rodzaj biletu
             </label>
             <select onChange={(e)=>{HandleFormChange(e)}} value={formdata.ticketType}>
-              <option value="standard"></option>
-              <option value="student"></option>
-              <option value="vip"></option>
-              <option value="premium"></option>
-              <option value="speaker"></option>
+              <option value="standard">standard</option>
+              <option value="student">Student</option>
+              <option value="vip">VIP</option>
+              <option value="premium">Premium</option>
+              <option value="speaker">Speaker</option>
             </select>
             <div className="invalid-feedback">
               {errors}
@@ -118,6 +117,11 @@ function Form()
 
           <button
             type="submit"
+            onClick={(e)=>{e.preventDefault();
+                setGuests((prev:any)=>{return [...prev,formdata]})
+
+
+            }}
             className="btn btn-primary w-100"
           >
             Dodaj uczestnika
@@ -248,6 +252,7 @@ function App() {
           </div>
         </div>
 
+        <Form setGuests={setGuestList}></Form>
         <div className="row g-4">
        
 
