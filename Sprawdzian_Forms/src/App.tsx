@@ -36,9 +36,10 @@ interface guestProps
 interface formProps
 {
   setGuests:any,
+  count:number
 }
 
-function Form({setGuests}:formProps)
+function Form({setGuests,count}:formProps)
 {
   const [formdata,setFormData]=useState({
     name:"",
@@ -52,6 +53,14 @@ function Form({setGuests}:formProps)
   {
     const {name,value}=event.target as HTMLInputElement;
     setFormData((prev)=>{return {...prev,[name]: value}})
+
+  }
+
+
+  function validate()
+  {
+    const errors ={email:"",name:"",phone:"",ticketType:""}
+
   }
 
   return (  
@@ -64,10 +73,11 @@ function Form({setGuests}:formProps)
         <form>
 
           <div className="mb-3">
-            <label className="form-label">
+            <label htmlFor='name' className="form-label">
               Imię i nazwisko
             </label>
             <input
+            id="name"
               type="text"
               className="form-control is-invalid"
               placeholder="Jan Kowalski"
@@ -76,10 +86,11 @@ function Form({setGuests}:formProps)
               onChange={(e)=>{HandleFormChange(e)}}
               
             />
-            <label className="form-label">
+            <label htmlFor='email' className="form-label">
               email
             </label>
             <input
+            id="name"
               type="text"
               className="form-control is-invalid"
               placeholder="JanKowalski@gmail.com"
@@ -88,10 +99,11 @@ function Form({setGuests}:formProps)
               onChange={(e)=>{HandleFormChange(e)}}
               
             />
-            <label className="form-label">
+            <label htmlFor='phoneNo' className="form-label">
               Phone Number
             </label>
             <input
+              id="phoneNo"
               type="text"
               className="form-control is-invalid"
               placeholder="Jan Kowalski"
@@ -100,11 +112,11 @@ function Form({setGuests}:formProps)
               onChange={(e)=>{HandleFormChange(e)}}
               
             />
-            <label className="form-label">
+            <label htmlFor="ticketType" className="form-label">
               Rodzaj biletu
             </label>
-            <select onChange={(e)=>{HandleFormChange(e)}} value={formdata.ticketType}>
-              <option value="standard">standard</option>
+            <select id="ticketType" name="ticketType" onChange={(e)=>{HandleFormChange(e)}} value={formdata.ticketType}>
+              <option value="standard" selected>standard</option>
               <option value="student">Student</option>
               <option value="vip">VIP</option>
               <option value="premium">Premium</option>
@@ -118,15 +130,24 @@ function Form({setGuests}:formProps)
           <button
             type="submit"
             onClick={(e)=>{e.preventDefault();
-                setGuests((prev:any)=>{return [...prev,formdata]})
-
+                setFormData((prev)=>{return {...prev,phone:("+48"+prev.phone)}})
+                if(count<10){setGuests((prev:any)=>{return [...prev,formdata]})}
+                else
+                {console.log("za dużo gości")}
+                
+                setFormData({
+                  name:"",
+                  email:"",
+                  phone:"",
+                  ticketType:""
+                }
+                )
 
             }}
             className="btn btn-primary w-100"
           >
             Dodaj uczestnika
           </button>
-
         </form>
       </section>
     </div>
@@ -138,7 +159,7 @@ function Form({setGuests}:formProps)
 
 
 
-function GuestItem({name,email,phone,ticketType}:guestProps)
+function GuestItem({id,name,email,phone,ticketType,update}:guestProps & {update:any})
 {
   return(
     <article className="list-group-item px-0 py-3">
@@ -167,6 +188,7 @@ function GuestItem({name,email,phone,ticketType}:guestProps)
                       </span>
                       <div className="mt-2">
                         <button
+                        onClick={(e)=>{update(id)}}
                           className="btn btn-sm btn-outline-danger"
                           type="button"
                         >
@@ -190,6 +212,20 @@ function App() {
 
   const [guestList,setGuestList]=useState(initialGuests);
   
+  function deleteGuest(id:number)
+  {
+    setGuestList((prev)=>{let copy=[...prev]; copy.map((elem)=>
+                        {
+                          if(elem.id==id)
+                          {
+                            return
+                          }
+                          return elem
+                        })
+                      return copy}
+                      )
+  }
+
   return (
     <>
       {/* <!-- NAVBAR --> */}
@@ -222,7 +258,7 @@ function App() {
                 Zarejestrowani uczestnicy
               </div>
               <div className="display-6 fw-bold">
-                3 <span className="fs-6 text-secondary">/ 10</span>
+                {guestList.length} <span className="fs-6 text-secondary">/ 10</span>
               </div>
             </div>
           </div>
@@ -233,7 +269,7 @@ function App() {
                 Wolne miejsca
               </div>
               <div className="display-6 fw-bold text-success">
-                7
+                {10-guestList.length}
               </div>
             </div>
           </div>
@@ -245,14 +281,14 @@ function App() {
               </div>
               <div className="mt-2">
                 <span className="badge bg-success fs-6">
-                  Rejestracja otwarta
+                  {(guestList.length<10) ? "Rejestracja otwarta" : "Przepraszamy, wszystkie miejsca zostały już zajęte!"}
                 </span>
               </div>
             </div>
           </div>
         </div>
 
-        <Form setGuests={setGuestList}></Form>
+        {(guestList.length<10)? (<Form setGuests={setGuestList} count={guestList.length}></Form>):(<></>)}
         <div className="row g-4">
        
 
@@ -270,7 +306,7 @@ function App() {
                 </h2>
 
                 <span className="badge bg-primary">
-                  3 uczestników
+                  {guestList.length} uczestników
                 </span>
 
               </div>
@@ -303,7 +339,7 @@ function App() {
 
               {/* <!-- GUEST ITEMS --> */}
               <div className="list-group list-group-flush">
-                  {guestList.map((guest)=>{return(<GuestItem {...guest} key={guest.id}></GuestItem> )})}
+                  {guestList.map((guest)=>{return(<GuestItem update={deleteGuest} {...guest} key={guest.id}></GuestItem> )})}
               </div>
 
 
